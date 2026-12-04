@@ -1,0 +1,165 @@
+/* 圣诞季沿用库洛黄和小樱粉，给原有背景加一点寒色。 */
+body.christmas {
+  --christmas-scarf: #ad5268;
+}
+
+body.christmas::before {
+  background: radial-gradient(ellipse at 50% -14%, #394767, transparent 62%),
+              linear-gradient(180deg, #272845 0%, #1b203a 55%, #111321 100%);
+}
+
+body.christmas::after {
+  background: linear-gradient(180deg, #fcf7fb 0%, #f7edf6 55%, #f4e1ec 100%);
+}
+
+body.christmas :is(#bg-dots, .petal) { display: none; }
+
+.christmas-snow, .christmas-snow-behind, .christmas-bank {
+  position: fixed;
+  width: 100%;
+  pointer-events: none;
+}
+
+.christmas-snow, .christmas-snow-behind { inset: 0; height: 100%; }
+.christmas-snow { z-index: 2; }
+.christmas-snow-behind { z-index: 0; }
+.christmas-bank { inset: auto 0 0; z-index: 3; }
+.gate > :is(.christmas-snow, .christmas-snow-behind, .christmas-bank),
+.modal > .christmas-snow { position: absolute; }
+.gate > .christmas-snow { z-index: 0; }
+
+/* 雪层跟着自己的组件排版、移动和翻转。 */
+.christmas-ledge {
+  position: absolute;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.christmas-title-baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+body.christmas .gate-panel { z-index: 1; }
+body.christmas .toolbar { position: relative; }
+
+/* 小雪人坐在密码面板或搜索框的雪上，融雪时一同淡出。 */
+body.christmas :is(.gate-panel, .toolbar)::after {
+  --christmas-snowman: clamp(0, (var(--christmas-snowman-depth, 0) - .2) * 4, 1);
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: var(--christmas-snowman-left, 54px);
+  bottom: calc(100% - 1px);
+  width: 32px;
+  height: 39px;
+  background:
+    radial-gradient(circle at 43% 34%, #384056 0 1px, transparent 1.3px),
+    radial-gradient(circle at 59% 34%, #384056 0 1px, transparent 1.3px),
+    radial-gradient(ellipse at 54% 41%, #d98a55 0 1.4px, transparent 1.8px),
+    radial-gradient(circle at 50% 69%, #617389 0 .9px, transparent 1.2px),
+    radial-gradient(circle at 50% 81%, #617389 0 .9px, transparent 1.2px),
+    linear-gradient(108deg, transparent 0 25%, var(--christmas-scarf) 27% 81%, transparent 83%) 68% 63% / 7px 8px no-repeat,
+    linear-gradient(var(--christmas-scarf), #824153) center 52% / 17px 4px no-repeat,
+    linear-gradient(#456261, #344d55) center 12% / 10px 4px no-repeat,
+    linear-gradient(#456261, #344d55) center 18% / 16px 2px no-repeat,
+    radial-gradient(circle at 50% 35%, #fff 0 4px, #dfedf8 7.4px, transparent 8px),
+    radial-gradient(circle at 49% 74%, #fbfeff 0 5px, #c5dbec 9.9px, transparent 10.7px);
+  opacity: var(--christmas-snowman);
+  transform: translateY(calc((1 - var(--christmas-snowman)) * 5px))
+             scale(calc(.8 + var(--christmas-snowman) * .2));
+  transform-origin: center bottom;
+  transition: transform .28s ease-out, opacity .28s linear;
+  pointer-events: none;
+}
+
+body.christmas .toolbar::after { bottom: auto; top: -36px; }
+
+/* 正反面共用雾的模糊程度，玻璃上的冰纹保持清晰。 */
+.christmas-fogged > .flip-face > img { filter: blur(var(--christmas-glass-blur)); }
+
+.christmas-card-effect {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.flip-inner[data-christmas-glow="freeze"] {
+  --christmas-glow-rim: rgba(231, 252, 255, .63);
+  --christmas-glow-edge: rgba(139, 223, 255, .69);
+  --christmas-glow-near: rgba(55, 180, 253, .84);
+  --christmas-glow-far: rgba(66, 145, 246, .50);
+  --christmas-glow-period: 2.75s;
+}
+
+.flip-inner[data-christmas-glow="snow"] {
+  --christmas-glow-rim: rgba(255, 250, 255, .65);
+  --christmas-glow-edge: rgba(224, 206, 255, .69);
+  --christmas-glow-near: rgba(185, 148, 252, .82);
+  --christmas-glow-far: rgba(150, 109, 231, .49);
+  --christmas-glow-period: 3.15s;
+}
+
+/* 浅色主题用较浓的蓝紫外晕，让光能从粉底里浮出来。 */
+body[data-mode="sakura"] .flip-inner[data-christmas-glow="freeze"] {
+  --christmas-glow-edge: rgba(93, 160, 219, .69);
+  --christmas-glow-near: rgba(43, 111, 204, .75);
+  --christmas-glow-far: rgba(65, 119, 215, .47);
+}
+
+body[data-mode="sakura"] .flip-inner[data-christmas-glow="snow"] {
+  --christmas-glow-edge: rgba(171, 121, 210, .68);
+  --christmas-glow-near: rgba(135, 75, 182, .75);
+  --christmas-glow-far: rgba(159, 98, 215, .47);
+}
+
+/* 光晕挂在整张翻转卡上，从正面和背面都可见。 */
+.christmas-glow-active::before,
+.christmas-glow-active::after {
+  content: "";
+  position: absolute;
+  border-radius: calc(var(--radius) + 3px);
+  pointer-events: none;
+}
+
+.christmas-glow-active::before {
+  inset: 0;
+  z-index: 3;
+  box-shadow: 0 0 10px 1px var(--christmas-glow-rim), 0 0 18px 3px var(--christmas-glow-edge);
+  filter: blur(3px);
+  animation: christmas-rim-breathes var(--christmas-glow-period) ease-in-out infinite;
+}
+
+.christmas-glow-active::after {
+  inset: -1px;
+  z-index: 1;
+  box-shadow: 0 1px 19px 5px var(--christmas-glow-near), 0 3px 36px 9px var(--christmas-glow-far);
+  filter: blur(6px);
+  animation: christmas-halo-breathes var(--christmas-glow-period) ease-in-out infinite;
+}
+
+@keyframes christmas-rim-breathes {
+  0%, 100% { opacity: calc(var(--christmas-glow-power) * .50); }
+  50% { opacity: var(--christmas-glow-power); }
+}
+
+@keyframes christmas-halo-breathes {
+  0%, 100% { opacity: calc(var(--christmas-glow-power) * .27); transform: scale(.993); }
+  50% { opacity: var(--christmas-glow-power); transform: scale(1.034); }
+}
+
+body.petals-still .christmas-glow-active::before,
+body.petals-still .christmas-glow-active::after { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.christmas :is(.gate-panel, .toolbar)::after { transition: none; }
+  .christmas-glow-active::before { animation: none; opacity: calc(var(--christmas-glow-power) * .88); }
+  .christmas-glow-active::after { animation: none; opacity: calc(var(--christmas-glow-power) * .68); }
+}
