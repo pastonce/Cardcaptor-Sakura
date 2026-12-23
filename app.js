@@ -120,11 +120,11 @@ const PAST_NOTES = {
   Float:    '🌸F浮 = ρ液 × V排 × g',   // 浮
   Erase:    '🌸这橡皮真是概念神吧，把樱狼之间的隔阂也抹消了一些',   // 消
   Glow:     '🌸美，好美啊，简直太漂亮了（就是差点让小樱表白了',   // 灯
-  Move:     '◼揭示◼◼之◼时◼◼◼◼◼还未◼到◼◼',   // 移
-  Fight:    '◼揭示◼◼之◼时◼◼◼◼◼还未◼到◼◼',   // 斗
-  Loop:     '◼揭示◼◼之◼时◼◼◼◼◼还未◼到◼◼',   // 轮
-  Sleep:    '◼揭示◼◼之◼时◼◼◼◼◼还未◼到◼◼',   // 眠
-  Song:     '◼揭示◼◼之◼时◼◼◼◼◼还未◼到◼◼',   // 歌
+  Move:     '🌸那一天，移牌回想起了被小樱的元素视野所掌控的恐惧',   // 移
+  Fight:    '🌸莓铃堂堂亮相，和小樱的“斗”争就此开始————',   // 斗
+  Loop:     '🌸边长跑边聊天，甚至小狼背着莓铃闯线，大家的肺活量真好啊',   // 轮
+  Sleep:    '🌸凤牌劳模的一集。小樱爸爸真温柔吧，是我的话要变成倒吊人和皮带亲热了',   // 眠
+  Song:     '🌸知世就是力量！《论夜の歌能被没听过的我还选做BGM的含金量》',   // 歌
   Little:   '◼揭示◼◼之◼时◼◼◼◼◼还未◼到◼◼',   // 小
   Mirror:   '◼揭示◼◼之◼时◼◼◼◼◼还未◼到◼◼',   // 镜
   Maze:     '◼揭示◼◼之◼时◼◼◼◼◼还未◼到◼◼',   // 迷
@@ -332,6 +332,7 @@ function buildGrid() {
     el._card = card;
     el._cn = card.cn;
     el._en = 'The ' + card.en;
+    el.dataset.card = el._en;
     el._special = null;
     el.innerHTML = `
       <button class="flip-zone" aria-label="翻面：${card.cn}（The ${card.en}）">
@@ -1094,6 +1095,7 @@ function openModal(data) {
 
   // 特征色挂在 .modal-body 上，卡面与文字都能继承到 --frame
   const bodyEl = modalEl.querySelector('.modal-body');
+  bodyEl.dataset.card = data.en;
   bodyEl.classList.remove('frame-clow', 'frame-sakura', 'frame-hope');
   bodyEl.classList.toggle('is-special', !!data.frame);
   if (data.frame) bodyEl.classList.add('frame-' + data.frame);

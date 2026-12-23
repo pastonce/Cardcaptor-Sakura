@@ -35,13 +35,6 @@
   let surfaceSeconds = 0;
   let clock = 0;
 
-  function isChristmas(date) {
-    // 本地日期，12 月 18 日和次年 1 月 1 日均包含在内。
-    const month = date.getMonth();
-    const day = date.getDate();
-    return (month === 11 && day >= 18) || (month === 0 && day === 1);
-  }
-
   function scene() {
     if (gate?.isConnected && !gate.classList.contains('done')) return 'gate';
     return modal.classList.contains('hidden') ? 'gallery' : 'detail';
@@ -261,7 +254,6 @@
     bankContext = bankCanvas.getContext('2d');
     if (context && rearContext && bankContext) sprites = [makeSprite(), makeSprite(0), makeSprite(.29), makeSprite(.73)];
     cardEffects = createChristmasCardEffects();
-    body.classList.add('christmas');
     surfaces = createChristmasSurfaces(typicalCover);
     placeCanvas();
     resizeSnow();
@@ -297,12 +289,13 @@
     motionSeconds = 0;
     nextLayout = 0;
     surfaceSeconds = 0;
-    body.classList.remove('christmas');
   }
 
   function syncSeason() {
     const now = new Date();
-    if (isChristmas(now)) {
+    const active = isChristmasDate(now);
+    body.classList.toggle('christmas', active);
+    if (active) {
       // 以浏览器本地时间计算，凌晨三点最冷、下午三点最暖。
       localHour = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
       cold = (1 + Math.cos((localHour - 3) * Math.PI / 12)) / 2;

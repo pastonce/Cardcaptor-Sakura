@@ -16,6 +16,16 @@
   <script>
     /* 在首帧绘制前恢复上次的卡组，避免刷新时先闪一下库洛主题再渐变过去 */
     try { if (localStorage.getItem('ccs_mode') === 'sakura') document.body.dataset.mode = 'sakura'; } catch (e) {}
+
+    function isChristmasDate(date) {
+      // 以本地日期计，包含 12 月 18 日和次年 1 月 1 日。
+      const month = date.getMonth();
+      const day = date.getDate();
+      return (month === 11 && day >= 18) || (month === 0 && day === 1);
+    }
+
+    // 首次绘制密码门前选好海报，整页打开后由圣诞脚本同步日期。
+    document.body.classList.toggle('christmas', isChristmasDate(new Date()));
   </script>
 
   <!-- 背景星点 -->

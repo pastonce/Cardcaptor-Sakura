@@ -14,6 +14,20 @@ body.christmas::after {
 
 body.christmas :is(#bg-dots, .petal) { display: none; }
 
+/* 共用一张海报，沿用密码门的浅暖、深冷两种色调。 */
+body.christmas .gate {
+  --christmas-gate-tint: linear-gradient(150deg, rgba(255, 244, 231, .26), rgba(239, 198, 213, .21));
+  --christmas-gate-poster: var(--christmas-gate-tint), url('./asserts/Christmas.webp');
+  --christmas-gate-surround: #514c59;
+  background-image: var(--christmas-gate-poster);
+  background-position: 48% 64%;
+}
+
+body.christmas[data-mode="clow"] .gate {
+  --christmas-gate-tint: linear-gradient(150deg, rgba(21, 35, 57, .16), rgba(11, 15, 31, .36));
+  --christmas-gate-surround: #191f2e;
+}
+
 .christmas-snow, .christmas-snow-behind, .christmas-bank {
   position: fixed;
   width: 100%;
@@ -44,7 +58,59 @@ body.christmas :is(#bg-dots, .petal) { display: none; }
   vertical-align: baseline;
 }
 
-body.christmas .gate-panel { z-index: 1; }
+body.christmas .gate-panel {
+  /* 宽屏把密码框放在左侧树景，给右侧人物留出位置。 */
+  inset: 0 auto 10% 4%;
+  width: min(30%, 460px);
+  height: fit-content;
+  margin: auto 0;
+  padding-inline: clamp(14px, 2vw, 34px);
+  transform: none;
+  z-index: 1;
+}
+
+body.christmas .gate-digit { min-width: 0; }
+body.christmas .gate-panel.shake { animation-name: shake; }
+body.christmas .gate.done .gate-panel { transform: scale(.94); }
+
+@media (max-height: 480px) {
+  body.christmas .gate { background-position-y: 36%; }
+  body.christmas .gate-title { font-size: 1.2rem; letter-spacing: .12em; }
+}
+
+@media (max-aspect-ratio: 7/5), (max-width: 600px) {
+  body.christmas .gate {
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    gap: 40px;
+    padding-block: 16px 24px;
+    overflow-y: auto;
+    background: var(--christmas-gate-surround);
+  }
+
+  /* 插画单独占一行，和面板上的雪人留出间距。键盘弹出时插画可以缩小。 */
+  body.christmas .gate::before {
+    content: "";
+    flex: 0 1 min(94vw, 64vh);
+    align-self: center;
+    aspect-ratio: 8 / 5;
+    max-width: 100%;
+    background-image: var(--christmas-gate-poster);
+    background-size: auto 100%;
+    background-position: 70% center;
+    background-repeat: no-repeat;
+  }
+
+  body.christmas .gate-panel {
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: min(440px, calc(100% - 24px));
+    margin: 0 auto;
+  }
+}
+
 body.christmas .toolbar { position: relative; }
 
 /* 小雪人坐在密码面板或搜索框的雪上，融雪时一同淡出。 */
